@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://your-site-url.netlify.app/sitemap.xml
+Sitemap:https://chinmayee-05.github.io/outr-csa-website/

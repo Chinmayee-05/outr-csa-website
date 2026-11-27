@@ -3,10 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OUTR - Department of Computer Science and Applications</title>
+
+<!-- PRIMARY SEO META TAGS -->
+<title>Department of Computer Science and Applications | OUTR Bhubaneswar</title>
+<meta name="description" content="Official webpage of the Department of Computer Science and Applications at Odisha University of Technology and Research (OUTR), Bhubaneswar. Explore syllabus, faculty, notices, and academic resources.">
+<meta name="keywords" content="OUTR, Odisha University of Technology and Research, Department of Computer Science and Applications, OUTR Bhubaneswar, Computer Science Syllabus, MCA, M.Sc Computer Science">
+<meta name="author" content="Department of Computer Science and Applications, OUTR">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chinmayee-05.github.io/outr-csa-website/">
+
+<!-- OPEN GRAPH / SOCIAL SHARING TAGS -->
+<meta property="og:title" content="Department of Computer Science and Applications | OUTR">
+<meta property="og:description" content="Explore semester syllabus, faculty members, notices, and academic programs at the Department of Computer Science and Applications, OUTR Bhubaneswar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chinmayee-05.github.io/outr-csa-website/">
+<meta property="og:image" content="https://chinmayee-05.github.io/outr-csa-website/OUTR.jpeg">
+
+<!-- STRUCTURED DATA (JSON-LD FOR GOOGLE SEARCH) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Department of Computer Science and Applications - OUTR",
+  "alternateName": "OUTR Department of Computer Science and Applications",
+  "url": "https://chinmayee-05.github.io/outr-csa-website/",
+  "logo": "https://chinmayee-05.github.io/outr-csa-website/OUTR.jpeg",
+  "description": "Department of Computer Science and Applications at Odisha University of Technology and Research (OUTR), Bhubaneswar, Odisha.",
+  "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Odisha University of Technology and Research",
+    "alternateName": "OUTR"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bhubaneswar",
+    "addressRegion": "Odisha",
+    "addressCountry": "IN"
+  }
+}
+</script>
+
 <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 html {
     min-height: 100%;
+    scroll-behavior: smooth;
 }
 body {
     background-size: cover;
@@ -14,8 +60,7 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     transition: background-image 0.2s ease;
-    background-color: rgba(0, 0, 0, 0.4);
-    
+    background-color: #092b4c;
 }
 .contact-form {
     background: rgba(255, 255, 255, 0.12);
@@ -23,15 +68,9 @@ body {
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 18px;
-    box-shadow:0 0 20px rgba(0, 170, 255, 0.3),
-        0 0 40px rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 20px rgba(0, 170, 255, 0.3),
+                0 0 40px rgba(255, 255, 255, 0.15);
     padding: 30px;
-}
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 header {
     background: linear-gradient(120deg, #092b4c, #1769aa);
@@ -49,6 +88,7 @@ header {
 .logo {
     width: 100px;
     height: 100px;
+    object-fit: contain;
 }
 .header-text h1 {
     font-size: 36px;
@@ -60,35 +100,36 @@ header {
 .header-text h2 {
     font-size: 28px;
     font-weight: bold;
-    text-align:center;
+    text-align: center;
 }
 .header-text p {
     font-size: 22px;
     margin-top: 8px;
-text-align:center;
+    text-align: center;
 }
+
 /* DATE AND TIME */
 .datetime {
     background: rgba(255, 255, 255, 0.95);
     color: #082b4c;
-
     text-align: center;
     font-size: 16px;
     font-weight: bold;
-
     padding: 12px;
     letter-spacing: 1px;
-
     border-bottom: 2px solid #00aaff;
     text-shadow: 0 0 5px rgba(0, 150, 255, 0.3);
 }
+
 /* NAVIGATION */
 nav {
     background: #082b4c;
     padding: 15px 0;
     text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
-
 nav a {
     color: white;
     text-decoration: none;
@@ -108,6 +149,7 @@ nav a.active {
     color: #ffd700;
     border-bottom: 3px solid #ffd700;
 }
+
 /* BUTTONS */
 button {
     background: #1769aa;
@@ -119,7 +161,6 @@ button {
     cursor: pointer;
     transition: 0.3s;
 }
-
 button:hover {
     background: #092b4c;
     transform: translateY(-2px);
@@ -130,11 +171,11 @@ section {
     max-width: 1100px;
     margin: 30px auto;
     padding: 30px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.92);
     border-radius: 10px;
     box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    line-height: 1.6;
 }
-
 section h2 {
     color: #123b65;
     font-size: 25px;
@@ -142,14 +183,13 @@ section h2 {
     border-bottom: 3px solid #1769aa;
     padding-bottom: 8px;
 }
+
 /* CARD CONTAINER */
 .card-container {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
 }
-
-/* CARDS */
 .card {
     background: #f4f7fb;
     padding: 22px;
@@ -159,18 +199,20 @@ section h2 {
     transition: 0.3s;
     border-left: 4px solid #1769aa;
 }
-
 .card:hover {
     transform: translateY(-7px);
     box-shadow: 0 8px 18px rgba(0,0,0,0.15);
 }
-
 .card h3 {
     color: #1769aa;
     margin-bottom: 10px;
 }
-
-/* OUTR-STYLE MOVING NOTICE STRIP */
+.card ul {
+    padding-left: 18px;
+}
+.card li {
+    margin-bottom: 6px;
+}
 
 /* NOTICE TICKER */
 .notice-ticker {
@@ -183,7 +225,6 @@ section h2 {
     border-top: 1px solid #c7dcef;
     border-bottom: 1px solid #c7dcef;
 }
-
 .ticker-label {
     flex-shrink: 0;
     background: #092b4c;
@@ -192,56 +233,48 @@ section h2 {
     font-weight: bold;
     z-index: 2;
 }
-
 #announcementList {
     flex: 1;
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
 }
-
 .announcement-track {
     display: flex;
     width: max-content;
     animation: scrollNotices 35s linear infinite;
 }
-
 .announcement-text {
     flex-shrink: 0;
     padding: 12px 35px;
     color: #123b65;
     font-weight: bold;
 }
-
 @keyframes scrollNotices {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(-50%);
-    }
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
-
 #announcementList:hover .announcement-track {
     animation-play-state: paused;
-}/* CONTACT FORM */
+}
+
+/* CONTACT FORM */
 .row {
     display: flex;
     gap: 20px;
 }
-
 .field {
     display: flex;
     flex-direction: column;
     flex: 1;
     margin-bottom: 15px;
 }
-
 input, textarea {
     padding: 10px;
     width: 100%;
-    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 5px;
 }
 
 /* FOOTER */
@@ -269,36 +302,35 @@ footer {
 
 /* RESPONSIVE DESIGN */
 @media(max-width: 768px) {
-
     .header-container {
         flex-direction: column;
         gap: 10px;
     }
-
-.header-text h1 {
-    font-size: 19px;
-    white-space: normal;
-}
-
-.header-text {
-    width: 100%;
-}
-
+    .header-text h1 {
+        font-size: 19px;
+        white-space: normal;
+        text-align: center;
+    }
+    .header-text {
+        width: 100%;
+    }
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
     nav {
         padding: 10px;
     }
-
     nav a {
         display: inline-block;
-        margin: 7px;
+        margin: 4px;
+        padding: 8px 12px;
         font-size: 14px;
     }
-
     section {
         margin: 15px;
         padding: 20px;
     }
-
     .card {
         flex: 1 1 100%;
     }
@@ -306,11 +338,12 @@ footer {
 </style>
 </head>
 <body>
+
 <!-- HEADER -->
 <header>
     <div class="header-container">
         <img src="OUTR.jpeg"
-             alt="OUTR Logo"
+             alt="Odisha University of Technology and Research (OUTR) Logo"
              class="logo">
         <div class="header-text">
             <h1>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</h1>
@@ -319,6 +352,7 @@ footer {
         </div>
     </div>
 </header>
+
 <!-- DATE AND TIME -->
 <div class="datetime" id="datetime">
     Loading date and time...
@@ -329,15 +363,14 @@ footer {
     <span class="ticker-label">NOTICE</span>
     <div id="announcementList"></div>
 </div>
-<nav>
+
+<nav aria-label="Primary Navigation">
     <a href="#home" class="active">Home</a>
     <a href="#about">About</a>
     <a href="#syllabus">Syllabus</a>
     <a href="#faculty">Faculty</a>
     <a href="#events">Events</a>
     <a href="#contact">Contact</a>
-    <a href="#Login">Login</a>
-
 </nav>
 
 <!-- HOME -->
@@ -345,77 +378,62 @@ footer {
 
 <!-- ABOUT -->
 <section id="about">
-
     <h2>About Our Department</h2>
-
     <p>
-        Welcome to the Department of Computer Science and Applications.
-        Our department focuses on computer science,
-        programming, web development, artificial intelligence,
-        database management and modern technologies.
-
-        We provide quality education and practical knowledge
+        Welcome to the Department of Computer Science and Applications at Odisha University of Technology and Research (OUTR), Bhubaneswar.
+        Our department focuses on computer science, programming, web development, artificial intelligence,
+        database management, and modern technologies. We provide quality education and practical knowledge
         to help students build a successful career.
     </p>
-
 </section>
 
-<!-- COURSES -->
-<section id="courses">
-
+<!-- SYLLABUS -->
+<section id="syllabus">
     <h2>Our Syllabus</h2>
-
     <div class="card-container">
-
         <div class="card">
             <h3>Semester - I</h3>
-             <ul>
-             <li>Web Design and Technology</li>
-             <li>Mathematical Methods in Engineering</li>
-             <li>Research Methodology</li>
-             <li>Computer Organization and Architecture</li>
-             <li>Introduction to Computational Techniques using C and C++</li></ul>
+            <ul>
+                <li>Web Design and Technology</li>
+                <li>Mathematical Methods in Engineering</li>
+                <li>Research Methodology</li>
+                <li>Computer Organization and Architecture</li>
+                <li>Introduction to Computational Techniques using C and C++</li>
+            </ul>
         </div>
 
         <div class="card">
             <h3>Semester - II</h3>
-             <ul>
-             <li>Data Structure and Design of Algorithms</li>
-             <li>Operating System</li>
-             <li>Computer Networks</li>
-             <li>Machine Learning</li>
-             <li>Project (Specialization Related)</li></ul>
-
+            <ul>
+                <li>Data Structure and Design of Algorithms</li>
+                <li>Operating System</li>
+                <li>Computer Networks</li>
+                <li>Machine Learning</li>
+                <li>Project (Specialization Related)</li>
+            </ul>
         </div>
 
         <div class="card">
             <h3>Semester - III</h3>
-             <ul>
-             <li>Deep Learning</li>
-             <li>Dissertation (Phase-I)</li>
-             </ul>
-
+            <ul>
+                <li>Deep Learning</li>
+                <li>Dissertation (Phase-I)</li>
+            </ul>
         </div>
 
         <div class="card">
             <h3>Semester - IV</h3>
-             <ul>
-             <li>Dissertation (Phase-II)</li>
-             </ul>
-
+            <ul>
+                <li>Dissertation (Phase-II)</li>
+            </ul>
         </div>
-
     </div>
-
 </section>
 
 <!-- FACULTY -->
 <section id="faculty">
-
     <h2>Our Faculty</h2>
-
     <div class="card-container">
-
         <div class="card">
             <h3>Dr. Ranjan Kumar Das</h3>
             <p>Head of Department</p>
@@ -430,95 +448,69 @@ footer {
             <h3>Mrs. Rojalin Mallik</h3>
             <p>Contractual Faculty</p>
         </div>
-
     </div>
-
 </section>
-
 
 <!-- CONTACT -->
 <section id="contact">
-
     <h2>Contact Us</h2>
-
-   <div class="row">
-    <div class="field">
-        <label>Name:</label>
-        <input type="text" placeholder="Enter your name">
-    </div>
-
-    <div class="field">
-        <label>Email:</label>
-        <input type="email" placeholder="Enter your email">
-    </div>
-</div>
-
-<div class="field">
-    <label>Message:</label>
-    <textarea placeholder="Enter your message"></textarea>
-</div>
-
-<button>Submit</button>
- 
-
+    <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been recorded.');">
+        <div class="row">
+            <div class="field">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+            <div class="field">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+        </div>
+        <div class="field">
+            <label for="message">Message:</label>
+            <textarea id="message" rows="4" placeholder="Enter your message" required></textarea>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
 </section>
 </main>
+
 <!-- FOOTER -->
 <footer>
-
-    <p>© 2026 OUTR</p>
-
-    <p>Department of Computer Science and Applications</p>
-
+    <p>© 2026 Odisha University of Technology and Research (OUTR)</p>
+    <p>Department of Computer Science and Applications, Bhubaneswar</p>
     <p>All Rights Reserved.</p>
-
 </footer>
-</div>
 
 <!-- BACK TO TOP BUTTON -->
-<button id="topBtn" onclick="goToTop()">
-    ↑
-</button>
-
+<button id="topBtn" onclick="goToTop()" aria-label="Back to top">↑</button>
 
 <!-- JAVASCRIPT -->
 <script>
-
-    const images = [
-        "outrbackground.png",
-        "outrbackground2.png",
-        "outrbackground3.png"
-    ];
-
-    const randomImage = images[Math.floor(Math.random() * images.length)];
-
-    document.body.style.backgroundImage = `url('${randomImage}')`;
+const images = [
+    "outrbackground.png",
+    "outrbackground2.png",
+    "outrbackground3.png"
+];
+const randomImage = images[Math.floor(Math.random() * images.length)];
+document.body.style.backgroundImage = `url('${randomImage}')`;
 
 function updateDateTime() {
     const datetimeElement = document.getElementById("datetime");
-
-    if (!datetimeElement) {
-        console.error("Date and time element not found!");
-        return;
-    }
-
+    if (!datetimeElement) return;
     const now = new Date();
-
     const options = {
         weekday: "long",
         year: "numeric",
         month: "long",
         day: "2-digit",
         hour: "2-digit",
-        minute: "2-digit",  
+        minute: "2-digit",
         second: "2-digit",
         hour12: true,
         timeZone: "Asia/Kolkata"
     };
-    datetimeElement.textContent =
-        now.toLocaleString("en-IN", options);
+    datetimeElement.textContent = now.toLocaleString("en-IN", options);
 }
-// Display immediately and update every second
 updateDateTime();
 setInterval(updateDateTime, 1000);
 
@@ -528,14 +520,13 @@ const announcements = [
     "📢 Placement Training Sessions will begin shortly!",
     "📢 Submit your project reports before the deadline!",
     "📢 Attendance Update – Check your attendance status!",
-    "📢 Semester Examination Form – Submit before the deadline!",
+    "📢 Semester Examination Form – Submit before the deadline!"
 ];
 function showAnnouncement() {
-    const announcementList =
-        document.getElementById("announcementList");
+    const announcementList = document.getElementById("announcementList");
     if (!announcementList) return;
     const allNotices = announcements.map(notice => {
-        return `<span class="announcement-text">${notice}</span>`; 
+        return `<span class="announcement-text">${notice}</span>`;
     }).join("");
     announcementList.innerHTML = `
         <div class="announcement-track">
@@ -544,27 +535,19 @@ function showAnnouncement() {
         </div>
     `;
 }
-// Start the scrolling notice
 showAnnouncement();
-// 5. BACK TO TOP BUTTON
+
+// BACK TO TOP BUTTON
 window.addEventListener("scroll", function() {
     const topButton = document.getElementById("topBtn");
-    if (window.scrollY > 300) {
-        topButton.style.display = "block";
-    } else {
-        topButton.style.display = "none";
-    }
+    topButton.style.display = window.scrollY > 300 ? "block" : "none";
 });
 function goToTop() {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
-// 6. ACTIVE NAVIGATION MENU
-const sections = document.querySelectorAll(
-    "#home, section"
-);
+
+// ACTIVE NAVIGATION MENU
+const sections = document.querySelectorAll("#home, section");
 const navLinks = document.querySelectorAll("nav a");
 window.addEventListener("scroll", function() {
     let current = "";
@@ -575,15 +558,11 @@ window.addEventListener("scroll", function() {
         }
     });
     navLinks.forEach(link => {
-
         link.classList.remove("active");
-
         if (link.getAttribute("href") === "#" + current) {
             link.classList.add("active");
         }
-
     });
-
 });
 </script>
 </body>
