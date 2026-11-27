@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTR - Department of Computer Science and Applications</title>
+<style>
+html {
+    min-height: 100%;
+}
+body {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-image 0.2s ease;
+    background-color: rgba(0, 0, 0, 0.4);
+    
+}
+.contact-form {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    box-shadow:0 0 20px rgba(0, 170, 255, 0.3),
+        0 0 40px rgba(255, 255, 255, 0.15);
+    padding: 30px;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+header {
+    background: linear-gradient(120deg, #092b4c, #1769aa);
+    color: white;
+    padding: 25px;
+}
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+}
+.logo {
+    width: 100px;
+    height: 100px;
+}
+.header-text h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+.header-text h2 {
+    font-size: 28px;
+    font-weight: bold;
+    text-align:center;
+}
+.header-text p {
+    font-size: 22px;
+    margin-top: 8px;
+text-align:center;
+}
+/* DATE AND TIME */
+.datetime {
+    background: rgba(255, 255, 255, 0.95);
+    color: #082b4c;
+
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+
+    padding: 12px;
+    letter-spacing: 1px;
+
+    border-bottom: 2px solid #00aaff;
+    text-shadow: 0 0 5px rgba(0, 150, 255, 0.3);
+}
+/* NAVIGATION */
+nav {
+    background: #082b4c;
+    padding: 15px 0;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 12px 20px;
+    margin: 0 5px;
+    display: inline-block;
+    transition: 0.3s;
+}
+nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.4);
+}
+nav a.active {
+    color: #ffd700;
+    border-bottom: 3px solid #ffd700;
+}
+/* BUTTONS */
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #092b4c;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT SECTIONS */
+section {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+section h2 {
+    color: #123b65;
+    font-size: 25px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #1769aa;
+    padding-bottom: 8px;
+}
+/* CARD CONTAINER */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* CARDS */
+.card {
+    background: #f4f7fb;
+    padding: 22px;
+    border-radius: 10px;
+    flex: 1 1 220px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    border-left: 4px solid #1769aa;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    color: #1769aa;
+    margin-bottom: 10px;
+}
+
+/* OUTR-STYLE MOVING NOTICE STRIP */
+
+/* NOTICE TICKER */
+.notice-ticker {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 45px;
+    overflow: hidden;
+    background: #e7f1fc;
+    border-top: 1px solid #c7dcef;
+    border-bottom: 1px solid #c7dcef;
+}
+
+.ticker-label {
+    flex-shrink: 0;
+    background: #092b4c;
+    color: white;
+    padding: 13px 20px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+#announcementList {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.announcement-track {
+    display: flex;
+    width: max-content;
+    animation: scrollNotices 35s linear infinite;
+}
+
+.announcement-text {
+    flex-shrink: 0;
+    padding: 12px 35px;
+    color: #123b65;
+    font-weight: bold;
+}
+
+@keyframes scrollNotices {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+#announcementList:hover .announcement-track {
+    animation-play-state: paused;
+}/* CONTACT FORM */
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 15px;
+}
+
+input, textarea {
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* FOOTER */
+footer {
+    background: #092b4c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* BACK TO TOP */
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 22px;
+    z-index: 200;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 768px) {
+
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+.header-text h1 {
+    font-size: 19px;
+    white-space: normal;
+}
+
+.header-text {
+    width: 100%;
+}
+
+    nav {
+        padding: 10px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    section {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+    <div class="header-container">
+        <img src="OUTR.jpeg"
+             alt="OUTR Logo"
+             class="logo">
+        <div class="header-text">
+            <h1>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</h1>
+            <h2>Department of Computer Science and Applications</h2>
+            <p>Learn, Innovate and Build Your Future</p>
+        </div>
+    </div>
+</header>
+<!-- DATE AND TIME -->
+<div class="datetime" id="datetime">
+    Loading date and time...
+</div>
+
+<!-- NOTICE TICKER -->
+<div class="notice-ticker" id="events">
+    <span class="ticker-label">NOTICE</span>
+    <div id="announcementList"></div>
+</div>
+<nav>
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#syllabus">Syllabus</a>
+    <a href="#faculty">Faculty</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+    <a href="#Login">Login</a>
+
+</nav>
+
+<!-- HOME -->
+<main id="home">
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2>About Our Department</h2>
+
+    <p>
+        Welcome to the Department of Computer Science and Applications.
+        Our department focuses on computer science,
+        programming, web development, artificial intelligence,
+        database management and modern technologies.
+
+        We provide quality education and practical knowledge
+        to help students build a successful career.
+    </p>
+
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+
+    <h2>Our Syllabus</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Semester - I</h3>
+             <ul>
+             <li>Web Design and Technology</li>
+             <li>Mathematical Methods in Engineering</li>
+             <li>Research Methodology</li>
+             <li>Computer Organization and Architecture</li>
+             <li>Introduction to Computational Techniques using C and C++</li></ul>
+        </div>
+
+        <div class="card">
+            <h3>Semester - II</h3>
+             <ul>
+             <li>Data Structure and Design of Algorithms</li>
+             <li>Operating System</li>
+             <li>Computer Networks</li>
+             <li>Machine Learning</li>
+             <li>Project (Specialization Related)</li></ul>
+
+        </div>
+
+        <div class="card">
+            <h3>Semester - III</h3>
+             <ul>
+             <li>Deep Learning</li>
+             <li>Dissertation (Phase-I)</li>
+             </ul>
+
+        </div>
+
+        <div class="card">
+            <h3>Semester - IV</h3>
+             <ul>
+             <li>Dissertation (Phase-II)</li>
+             </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FACULTY -->
+<section id="faculty">
+
+    <h2>Our Faculty</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Dr. Ranjan Kumar Das</h3>
+            <p>Head of Department</p>
+        </div>
+
+        <div class="card">
+            <h3>Dr. Subasish Mohapatra</h3>
+            <p>Assistant Professor</p>
+        </div>
+
+        <div class="card">
+            <h3>Mrs. Rojalin Mallik</h3>
+            <p>Contractual Faculty</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2>Contact Us</h2>
+
+   <div class="row">
+    <div class="field">
+        <label>Name:</label>
+        <input type="text" placeholder="Enter your name">
+    </div>
+
+    <div class="field">
+        <label>Email:</label>
+        <input type="email" placeholder="Enter your email">
+    </div>
+</div>
+
+<div class="field">
+    <label>Message:</label>
+    <textarea placeholder="Enter your message"></textarea>
+</div>
+
+<button>Submit</button>
+ 
+
+</section>
+</main>
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 OUTR</p>
+
+    <p>Department of Computer Science and Applications</p>
+
+    <p>All Rights Reserved.</p>
+
+</footer>
+</div>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="topBtn" onclick="goToTop()">
+    ↑
+</button>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    const images = [
+        "outrbackground.png",
+        "outrbackground2.png",
+        "outrbackground3.png"
+    ];
+
+    const randomImage = images[Math.floor(Math.random() * images.length)];
+
+    document.body.style.backgroundImage = `url('${randomImage}')`;
+
+function updateDateTime() {
+    const datetimeElement = document.getElementById("datetime");
+
+    if (!datetimeElement) {
+        console.error("Date and time element not found!");
+        return;
+    }
+
+    const now = new Date();
+
+    const options = {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",  
+        second: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata"
+    };
+    datetimeElement.textContent =
+        now.toLocaleString("en-IN", options);
+}
+// Display immediately and update every second
+updateDateTime();
+setInterval(updateDateTime, 1000);
+
+/* ALL ANNOUNCEMENTS */
+const announcements = [
+    "📢 Technical Fest 2026 – Registrations are now open!",
+    "📢 Placement Training Sessions will begin shortly!",
+    "📢 Submit your project reports before the deadline!",
+    "📢 Attendance Update – Check your attendance status!",
+    "📢 Semester Examination Form – Submit before the deadline!",
+];
+function showAnnouncement() {
+    const announcementList =
+        document.getElementById("announcementList");
+    if (!announcementList) return;
+    const allNotices = announcements.map(notice => {
+        return `<span class="announcement-text">${notice}</span>`; 
+    }).join("");
+    announcementList.innerHTML = `
+        <div class="announcement-track">
+            ${allNotices}
+            ${allNotices}
+        </div>
+    `;
+}
+// Start the scrolling notice
+showAnnouncement();
+// 5. BACK TO TOP BUTTON
+window.addEventListener("scroll", function() {
+    const topButton = document.getElementById("topBtn");
+    if (window.scrollY > 300) {
+        topButton.style.display = "block";
+    } else {
+        topButton.style.display = "none";
+    }
+});
+function goToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+// 6. ACTIVE NAVIGATION MENU
+const sections = document.querySelectorAll(
+    "#home, section"
+);
+const navLinks = document.querySelectorAll("nav a");
+window.addEventListener("scroll", function() {
+    let current = "";
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>
