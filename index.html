@@ -426,7 +426,6 @@ footer {
     <a href="#about" onclick="showMainPage()">About</a>
     <a href="#syllabus" onclick="showMainPage()">Syllabus</a>
     <a href="#faculty" onclick="showMainPage()">Faculty</a>
-    <a href="#events" onclick="showMainPage()">Events</a>
     <a href="#contact" onclick="showMainPage()">Contact</a>
     <a href="#login" class="login-nav-btn" onclick="openLoginPage(event)">Login</a>
 </nav>
@@ -710,8 +709,9 @@ document.querySelectorAll("nav a:not(.login-nav-btn)").forEach(link => {
         showMainPage(this.getAttribute("href"));
     });
 });
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbwH9xzf-fZuAo4vAirZE5Z9pBZz4Kf00NMw20EpdDMUsd6d_-DDcL1ba0L9MN0Kp1jadQ/exec";
 
-function handleLoginSubmit(event) {
+async function handleLoginSubmit(event) {
     event.preventDefault();
 
     const form = document.getElementById("loginForm");
