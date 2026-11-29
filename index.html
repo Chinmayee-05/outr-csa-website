@@ -149,6 +149,15 @@ nav a.active {
     color: #ffd700;
     border-bottom: 3px solid #ffd700;
 }
+.login-nav-btn.active {
+    background: #ffffff !important;
+    color: #082b4c !important;
+    border-bottom: 3px solid #ffd700;
+}
+.login-nav-btn:hover {
+    background: #ffea70 !important;
+    color: #082b4c !important;
+}
 
 /* BUTTONS */
 button {
@@ -182,6 +191,49 @@ section h2 {
     margin-bottom: 20px;
     border-bottom: 3px solid #1769aa;
     padding-bottom: 8px;
+}
+
+/* LOGIN PAGE VIEW */
+#login-page {
+    display: none;
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+#login-page h2 {
+    color: #092b4c;
+    font-size: 26px;
+    margin-bottom: 8px;
+    border-bottom: 3px solid #1769aa;
+    padding-bottom: 8px;
+}
+.login-subtitle {
+    color: #4a607a;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.login-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+.btn-secondary {
+    background: #6c757d;
+}
+.btn-secondary:hover {
+    background: #495057;
+}
+.login-status-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e7f5ec;
+    border-left: 4px solid #1e8e3e;
+    border-radius: 6px;
+    color: #0d4b20;
+    display: none;
 }
 
 /* CARD CONTAINER */
@@ -269,12 +321,17 @@ section h2 {
     flex: 1;
     margin-bottom: 15px;
 }
-input, textarea {
+.field label {
+    font-weight: bold;
+    color: #123b65;
+}
+input, textarea, select {
     padding: 10px;
     width: 100%;
     border: 1px solid #ccc;
     border-radius: 5px;
     margin-top: 5px;
+    font-size: 15px;
 }
 
 /* FOOTER */
@@ -327,7 +384,7 @@ footer {
         padding: 8px 12px;
         font-size: 14px;
     }
-    section {
+    section, #login-page {
         margin: 15px;
         padding: 20px;
     }
@@ -365,13 +422,81 @@ footer {
 </div>
 
 <nav aria-label="Primary Navigation">
-    <a href="#home" class="active">Home</a>
-    <a href="#about">About</a>
-    <a href="#syllabus">Syllabus</a>
-    <a href="#faculty">Faculty</a>
-    <a href="#events">Events</a>
-    <a href="#contact">Contact</a>
+    <a href="#home" class="active" onclick="showMainPage()">Home</a>
+    <a href="#about" onclick="showMainPage()">About</a>
+    <a href="#syllabus" onclick="showMainPage()">Syllabus</a>
+    <a href="#faculty" onclick="showMainPage()">Faculty</a>
+    <a href="#events" onclick="showMainPage()">Events</a>
+    <a href="#contact" onclick="showMainPage()">Contact</a>
+    <a href="#login" class="login-nav-btn" onclick="openLoginPage(event)">Login</a>
 </nav>
+
+<!-- LOGIN PAGE (HIDDEN BY DEFAULT, OPENS ON CLICKING LOGIN) -->
+<div id="login-page">
+    <h2>Student / Faculty Login</h2>
+    <p class="login-subtitle">Enter your details to register your visit to the OUTR CSA Department Portal.</p>
+    
+    <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="field">
+            <label for="loginRole">Role:</label>
+            <select id="loginRole" required>
+                <option value="" disabled selected>Select your role</option>
+                <option value="Student">Student</option>
+                <option value="Faculty">Faculty</option>
+                <option value="Admin">Administrator</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="loginName">Full Name:</label>
+            <input type="text" id="loginName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="field">
+            <label for="loginRegNo">Registration / Employee ID:</label>
+            <input type="text" id="loginRegNo" placeholder="e.g., 2401105123" required>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label for="loginProgram">Program / Department:</label>
+                <select id="loginProgram" required>
+                    <option value="MCA">MCA</option>
+                    <option value="M.Sc Computer Science">M.Sc Computer Science</option>
+                    <option value="Ph.D">Ph.D</option>
+                    <option value="Faculty / Staff">Faculty / Staff</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="loginSemester">Semester:</label>
+                <select id="loginSemester">
+                    <option value="N/A">N/A (Faculty/Staff)</option>
+                    <option value="Semester I">Semester I</option>
+                    <option value="Semester II">Semester II</option>
+                    <option value="Semester III">Semester III</option>
+                    <option value="Semester IV">Semester IV</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="loginEmail">Email ID:</label>
+            <input type="email" id="loginEmail" placeholder="Enter your official or personal email" required>
+        </div>
+
+        <div class="field">
+            <label for="loginPhone">Phone Number:</label>
+            <input type="tel" id="loginPhone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="login-actions">
+            <button type="submit">Submit Registration</button>
+            <button type="button" class="btn-secondary" onclick="showMainPage()">Back to Home</button>
+        </div>
+    </form>
+
+    <div id="loginStatus" class="login-status-box"></div>
+</div>
 
 <!-- HOME -->
 <main id="home">
@@ -537,6 +662,122 @@ function showAnnouncement() {
 }
 showAnnouncement();
 
+// LOGIN PAGE SWITCHING LOGIC
+function openLoginPage(event) {
+    if (event) event.preventDefault();
+
+    const homeEl = document.getElementById("home");
+    const loginEl = document.getElementById("login-page");
+    const noticeEl = document.getElementById("events");
+    const dateEl = document.getElementById("datetime");
+
+    homeEl.style.display = "none";
+    loginEl.style.display = "block";
+    if (noticeEl) noticeEl.style.display = "none";
+    if (dateEl) dateEl.style.display = "none";
+
+    document.querySelectorAll("nav a").forEach(link => link.classList.remove("active"));
+    document.querySelector(".login-nav-btn").classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showMainPage(targetHash) {
+    const homeEl = document.getElementById("home");
+    const loginEl = document.getElementById("login-page");
+    const noticeEl = document.getElementById("events");
+    const dateEl = document.getElementById("datetime");
+
+    loginEl.style.display = "none";
+    homeEl.style.display = "block";
+    if (noticeEl) noticeEl.style.display = "flex";
+    if (dateEl) dateEl.style.display = "block";
+
+    const loginBtn = document.querySelector(".login-nav-btn");
+    if (loginBtn) loginBtn.classList.remove("active");
+
+    if (targetHash && targetHash !== "#home") {
+        const targetEl = document.querySelector(targetHash);
+        if (targetEl) {
+            setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth" }), 50);
+        }
+    } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+}
+
+document.querySelectorAll("nav a:not(.login-nav-btn)").forEach(link => {
+    link.addEventListener("click", function () {
+        showMainPage(this.getAttribute("href"));
+    });
+});
+
+function handleLoginSubmit(event) {
+    event.preventDefault();
+
+    const form = document.getElementById("loginForm");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const statusBox = document.getElementById("loginStatus");
+
+    const data = {
+        role: document.getElementById("loginRole").value,
+        name: document.getElementById("loginName").value.trim(),
+        id: document.getElementById("loginRegNo").value.trim(),
+        program: document.getElementById("loginProgram").value,
+        semester: document.getElementById("loginSemester").value,
+        email: document.getElementById("loginEmail").value.trim(),
+        phone: document.getElementById("loginPhone").value.replace(/\\D/g, "")
+    };
+
+    if (!data.name || !data.id || !data.email || !data.role) {
+        statusBox.style.display = "block";
+        statusBox.style.background = "#fdecea";
+        statusBox.style.borderLeftColor = "#c62828";
+        statusBox.style.color = "#7f1d1d";
+        statusBox.textContent = "Please complete all required fields.";
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    statusBox.style.display = "block";
+    statusBox.style.background = "#eef4ff";
+    statusBox.style.borderLeftColor = "#1769aa";
+    statusBox.style.color = "#123b65";
+    statusBox.textContent = "Sending your registration details...";
+
+    try {
+        // no-cors is used because Apps Script web apps do not expose a normal
+        // cross-origin response to browser JavaScript. The request is sent,
+        // but the browser cannot verify the server's success response.
+        await fetch(GOOGLE_SHEETS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(data)
+        });
+
+        statusBox.style.background = "#e7f5ec";
+        statusBox.style.borderLeftColor = "#1e8e3e";
+        statusBox.style.color = "#0d4b20";
+        statusBox.textContent =
+            "Your registration request was sent. Please check with the department or the spreadsheet administrator to confirm it was recorded.";
+        form.reset();
+
+    } catch (error) {
+        statusBox.style.background = "#fdecea";
+        statusBox.style.borderLeftColor = "#c62828";
+        statusBox.style.color = "#7f1d1d";
+        statusBox.textContent =
+            "Could not send your registration. Please check your internet connection and try again.";
+        console.error("Registration submission error:", error);
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Registration";
+    }
+}
+
 // BACK TO TOP BUTTON
 window.addEventListener("scroll", function() {
     const topButton = document.getElementById("topBtn");
@@ -550,6 +791,7 @@ function goToTop() {
 const sections = document.querySelectorAll("#home, section");
 const navLinks = document.querySelectorAll("nav a");
 window.addEventListener("scroll", function() {
+    if (document.getElementById("home").style.display === "none") return;
     let current = "";
     sections.forEach(section => {
         const sectionTop = section.offsetTop - 120;
